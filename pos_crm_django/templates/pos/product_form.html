@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}{{ title }} | POS & CRM{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm p-8">
+    <div class="mb-8">
+        <h2 class="text-3xl font-bold">{{ title }}</h2>
+        <p class="text-slate-600 mt-2">Add products to inventory for checkout and stock tracking.</p>
+    </div>
+
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Name</label>
+                {{ form.name|add_class:'w-full rounded-xl border-slate-300 focus:border-emerald-500 focus:ring-emerald-500' }}
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">SKU</label>
+                {{ form.sku|add_class:'w-full rounded-xl border-slate-300 focus:border-emerald-500 focus:ring-emerald-500' }}
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Price</label>
+                {{ form.price|add_class:'w-full rounded-xl border-slate-300 focus:border-emerald-500 focus:ring-emerald-500' }}
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Stock</label>
+                {{ form.stock|add_class:'w-full rounded-xl border-slate-300 focus:border-emerald-500 focus:ring-emerald-500' }}
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            {{ form.active }}
+            <label class="text-sm font-medium text-slate-700">Active and available for sale</label>
+        </div>
+        <div class="flex justify-between items-center pt-4">
+            <a href="{% url 'pos:product_list' %}" class="text-slate-600 hover:text-slate-900 font-medium">Back to products</a>
+            <button type="submit" class="px-5 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-500">Save Product</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

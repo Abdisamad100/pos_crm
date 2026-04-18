@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Products | POS & CRM{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h2 class="text-3xl font-bold">Products</h2>
+            <p class="text-slate-600 mt-2">Maintain inventory, pricing, and stock availability.</p>
+        </div>
+        <a href="{% url 'pos:product_create' %}" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-500">Add Product</a>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Name</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">SKU</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Price</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Stock</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                    {% for product in products %}
+                    <tr>
+                        <td class="px-6 py-4 font-medium text-slate-900">{{ product.name }}</td>
+                        <td class="px-6 py-4">{{ product.sku }}</td>
+                        <td class="px-6 py-4">${{ product.price|floatformat:2 }}</td>
+                        <td class="px-6 py-4">{{ product.stock }}</td>
+                        <td class="px-6 py-4">
+                            {% if product.active %}
+                                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-medium">Active</span>
+                            {% else %}
+                                <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-sm font-medium">Inactive</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-10 text-center text-slate-500">No products available yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

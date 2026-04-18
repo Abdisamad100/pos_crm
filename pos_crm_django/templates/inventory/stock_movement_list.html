@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Stock Movements | Enterprise POS{% endblock %}
+{% block header_title %}Stock Tracking{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex justify-between items-center">
+        <h3 class="text-2xl font-bold text-slate-900">Stock Movements</h3>
+        <a href="{% url 'inventory:add_stock' %}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-semibold transition-all">
+            Add Stock In/Out
+        </a>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <table class="min-w-full divide-y divide-slate-200">
+            <thead class="bg-slate-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Product</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Type</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Quantity</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Reason</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-slate-100">
+                {% for movement in movements %}
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{{ movement.created_at|date:"Y-m-d H:i" }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">{{ movement.product.name }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        {% if movement.movement_type == 'IN' %}
+                            <span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold">STOCK IN</span>
+                        {% elif movement.movement_type == 'OUT' %}
+                            <span class="px-2 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold">STOCK OUT</span>
+                        {% else %}
+                            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">ADJUSTMENT</span>
+                        {% endif %}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-bold">{{ movement.quantity }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{{ movement.reason }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="px-6 py-10 text-center text-slate-500">No movements recorded.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

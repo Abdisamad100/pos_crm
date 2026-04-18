@@ -1,0 +1,16 @@
+from django.contrib import admin
+from django.urls import include, path
+from django.contrib.auth import views as auth_views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('login/', auth_views.LoginView.as_view(template_name='registration/login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    
+    path('', include('core.urls')),
+    path('customers/', include('customers.urls')),
+    path('pos/', include('pos.urls')),
+    path('inventory/', include('inventory.urls')),
+    path('reports/', include('reports.urls')),
+    path('settings/', include('core_settings.urls')),
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "model": "customers.customer",
+    "pk": 1,
+    "fields": {
+      "name": "Amina Yusuf",
+      "email": "amina@example.com",
+      "phone": "+234800000001",
+      "loyalty_points": 15,
+      "notes": "Prefers card payments.",
+      "created_at": "2026-04-18T09:00:00Z"
+    }
+  },
+  {
+    "model": "customers.customer",
+    "pk": 2,
+    "fields": {
+      "name": "Daniel Okoro",
+      "email": "daniel@example.com",
+      "phone": "+234800000002",
+      "loyalty_points": 4,
+      "notes": "Repeat customer from local neighborhood.",
+      "created_at": "2026-04-18T09:30:00Z"
+    }
+  },
+  {
+    "model": "pos.product",
+    "pk": 1,
+    "fields": {
+      "name": "Wireless Mouse",
+      "sku": "WM-001",
+      "price": "25.00",
+      "stock": 30,
+      "active": true,
+      "created_at": "2026-04-18T10:00:00Z"
+    }
+  },
+  {
+    "model": "pos.product",
+    "pk": 2,
+    "fields": {
+      "name": "USB Keyboard",
+      "sku": "KB-002",
+      "price": "45.00",
+      "stock": 20,
+      "active": true,
+      "created_at": "2026-04-18T10:05:00Z"
+    }
+  },
+  {
+    "model": "pos.product",
+    "pk": 3,
+    "fields": {
+      "name": "Laptop Stand",
+      "sku": "LS-003",
+      "price": "35.00",
+      "stock": 12,
+      "active": true,
+      "created_at": "2026-04-18T10:10:00Z"
+    }
+  }
+]

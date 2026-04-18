@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Sales History | POS & CRM{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h2 class="text-3xl font-bold">Sales History</h2>
+            <p class="text-slate-600 mt-2">Review completed sales, customer associations, and item-level details.</p>
+        </div>
+        <a href="{% url 'pos:create_sale' %}" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-500">Create Sale</a>
+    </div>
+
+    <div class="space-y-4">
+        {% for sale in sales %}
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
+                <div>
+                    <h3 class="text-xl font-semibold">Sale #{{ sale.id }}</h3>
+                    <p class="text-slate-600 mt-1">{{ sale.created_at|date:'Y-m-d H:i' }} | {{ sale.customer.name|default:'Walk-in Customer' }} | {{ sale.get_payment_method_display }}</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm text-slate-500">Subtotal: ${{ sale.subtotal|floatformat:2 }}</p>
+                    <p class="text-sm text-slate-500">Discount: ${{ sale.discount|floatformat:2 }}</p>
+                    <p class="text-sm text-slate-500">Tax: ${{ sale.tax|floatformat:2 }}</p>
+                    <p class="text-xl font-bold text-slate-900 mt-1">Total: ${{ sale.total|floatformat:2 }}</p>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Product</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Qty</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Unit Price</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Line Total</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 bg-white">
+                        {% for item in sale.items.all %}
+                        <tr>
+                            <td class="px-4 py-3">{{ item.product.name }}</td>
+                            <td class="px-4 py-3">{{ item.quantity }}</td>
+                            <td class="px-4 py-3">${{ item.unit_price|floatformat:2 }}</td>
+                            <td class="px-4 py-3">${{ item.line_total|floatformat:2 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% empty %}
+        <div class="bg-white rounded-2xl shadow-sm p-10 text-center text-slate-500">No sales have been completed yet.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
